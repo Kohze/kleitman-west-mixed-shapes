@@ -1,0 +1,22 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+adcb0d74b42077ab9b454239ef667ac379a85e00d28c7f7f0c69d474b769a760  Hooks.lean
+'Hooks.extremeLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.centeredCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.volumeLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.shapeLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.affineDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.armDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.armSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.strictGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.centralGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.rankFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooks.spectralCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying CubeReview.Hooks
+Exit status 0

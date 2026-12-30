@@ -1,0 +1,624 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={Mixed extremal shapes near complete Johnson families}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Mixed shapes near complete families}
+\fancyhead[R]{\small\color{sea}Kleitman--West problem}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}[1]{\binom{#1}{2}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\av}{\overline d}
+\newcommand{\set}[2]{\binom{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\mathcal C(#1)}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\bad}{\mathcal B}
+\title{\vspace{-30pt}\bfseries\color{ink}Mixed extremal shapes near complete Johnson families}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small 30 December 2026\vspace{-5pt}}
+\begin{document}
+\maketitle
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\DD}{\mathcal D}
+\begin{abstract}
+We study the maximum number of edges in a Johnson graph at
+sizes just above a binomial coefficient. At rank at least five
+there are intervals on which the best extension of the complete
+family beats both a single exterior link and every extension
+through a common inner element. The leading optimal shape has
+one long row and one long column in a diagram indexed by the
+extreme letters. We give an asymptotic formula through the
+square root scale in the number of cells, including the case
+of a limited number of exterior letters. A signed lexicographic
+order attains the resulting second-order value when the
+unconstrained optimum has two long arms.
+\end{abstract}
+
+\section{Main result}
+Write $M_r(n,m)$ for the maximum number of induced edges in
+a family of $m$ vertices of $J(n,r)$, where the vertices are
+$r$-sets and edges are single exchanges. Call the sets words
+and the elements letters. Fix
+\[
+ r=j+2\ge4,\qquad n=k+d,\qquad N=\binom kr,\quad
+ S=\binom{k-1}j,\quad B=\binom{k-2}{j-1}.
+\]
+Take $d\ge1$ and assume $N/\binom nr\ge1/2+\eps$ for a fixed
+$\eps>0$. Work at size $m=N+y$. By the nesting theorem
+\cite[Theorem 3]{Rows}, for $0\le y=o(k^{r-1})$ and large $k$
+every optimizer contains a complete family $\binom Ar$ with
+$|A|=k$. Its additional words form an exterior family $Y$.
+Write $\Phi(Y)=e(Y)-(k-r+1)z$, where $e$ counts induced
+edges and $z$ is the number of words with at least two
+letters outside $A$. With $U$ the maximum of $\Phi$,
+\begin{equation}\label{value}
+ M_r(n,N+y)=r(k-r)N/2+(k-r+1)y+U.
+\end{equation}
+This follows by counting contacts with the complete family.
+
+Suppose first that $p\to\infty$ is integral, $p=o(\sqrt k)$,
+$d\ge p$, and
+\begin{equation}\label{small}
+ y=p S+(\tau+o(1))p^2 B,\qquad \tau\in\mathbb R .
+\end{equation}
+Our normalization of the second-order score is
+\[
+ W=\frac{2U-j(k-1-j)y}{p^2 S}.
+\]
+
+\begin{theorem}\label{micro}
+In the range \eqref{small},
+\begin{equation}\label{formula}
+ W\longrightarrow
+ \max_{-1/2\le x\le1/2}\left\{(j+2)(1/4+x^2)-j|\tau-x|\right\}.
+\end{equation}
+If $j>2$ and
+\begin{equation}\label{interval}
+ |\tau|<\frac{j-2}{2(j+2)},
+\end{equation}
+the unique maximizing parameter is $x=\tau$.
+The best extensions of either of the following types
+have strictly smaller values at order $p^2 S$:
+\begin{enumerate}
+\item All extra words use a single fixed exterior letter
+and otherwise only inner letters.
+\item All extra words have a common inner letter.
+\end{enumerate}
+Outside the closed interval in \eqref{interval} a maximizing
+parameter is an endpoint. For $j=2$ an endpoint always suffices.
+\end{theorem}
+
+For example, take $r=5$, $p$ odd, $y=pS$ and $d\ge p$.
+The limiting value is $5/4$ against $1$ for each of the
+two individual constructions. The mixed construction gains
+$(1/8+o(1))p^2 S$ ordinary edges over the better of them.
+The comparison permits the best unrestricted choice of
+the remaining letters in each type.
+
+\paragraph{Diagram.}
+Label the inner letters by $[k]$ and the exterior letters
+by $k+1,\ldots,k+d$. A cell $(a,i)$ consists of all words
+with smallest letter $a$ and largest letter $k+i$.
+We will use cells with $a\le k$ so that at least one
+letter is inner. A diagram is an ideal in the product
+order on $[k]\times[d]$, and a full cell contributes all
+its words. The positive direction of $x$ in \eqref{formula}
+corresponds to more cells in the first row ($a=1$).
+The negative direction corresponds to more in the first
+column ($i=1$). The limiting fractions are $1/2+x$ and
+$1/2-x$. The two endpoints represent exactly the two
+types in the theorem at the level of this diagram.
+
+\begin{corollary}\label{shapes}
+Under \eqref{interval} with $j>2$, every shifted optimizer
+of the exterior problem differs in $o(y)$ words from a
+union of full cells in the first row and first column,
+of respective lengths $(1/2+\tau+o(1))p$ and
+$(1/2-\tau+o(1))p$. Some initial segment of a signed
+lexicographic order at size $N+y$ comes within $o(p^2S)$
+edges of the unrestricted optimum.
+\end{corollary}
+
+The scale matters. When $p$ is much larger than $\sqrt k$,
+the cost of a single partly occupied cell is negligible
+compared with $p^2S$, as used in \cite[Section 4]{Frequency}.
+Here a small mismatch of cell capacities can determine
+which shape wins. The full model at the transition is given
+next.
+
+\section{The square root scale and a label constraint}
+Use the periodic function
+\[
+ H_j(u)=\min\{v-v^{1+1/j},1-v-(1-v)^{1+1/j}\},
+ \qquad v=\{u\}.
+\]
+It is symmetric about each integer, strictly concave between
+consecutive integers and $1/j$-Lipschitz. In particular it
+is subadditive and $jH_j(u)\sim |u|$ at zero. Put
+\[
+ L_\lambda(x)=
+ \begin{cases}
+ (j/\lambda)H_j(j\lambda x),&\lambda>0,\\
+ j|x|,&\lambda=0 .
+ \end{cases}
+\]
+Suppose $p\to\infty$, $p^2/k\to\lambda\in[0,\infty)$,
+and $y$ satisfies \eqref{small}, now allowing any $d\ge1$.
+Let $\min(1,d/p)\to\rho\in[0,1]$. For $0<\rho\le1$ and
+$0\le t\le1$ define
+\[
+ P(t)=\frac{(1-t)^2}2,\qquad
+ Q_\rho(t)=\frac{\lfloor t/\rho\rfloor\rho^2+
+                     (t-\rho\lfloor t/\rho\rfloor)^2}2 .
+\]
+At $\rho=0$ set $Q_0(t)=0$.
+
+\begin{theorem}\label{general}
+With the preceding hypotheses the limiting value of $W$ is
+\begin{equation}\label{limit}
+ \max_{0\le t\le1}
+ \left((j+2)(P(t)+Q_\rho(t))-
+ L_\lambda\big(\tau-Q_\rho(t)+P(t)\big)\right).
+\end{equation}
+At $\rho=0$ it suffices to take $t=0$. Otherwise it suffices
+to test $0,1$, multiples of $\rho$ in the interval, and
+the points where $j\lambda(\tau-Q_\rho(t)+P(t))$ is an
+integer for $\lambda>0$, or $\tau=Q_\rho(t)-P(t)$ for
+$\lambda=0$.
+\end{theorem}
+The formula also covers $y=pS+O(S)$ at the square root
+scale by taking convergent subsequences for the displacement.
+For $\rho=1$, setting $x=t-1/2$ gives $P+Q_1=1/4+x^2$
+and $Q_1-P=x$. Thus Theorem~\ref{micro} will follow by a
+one-variable comparison and the control of the two individual
+types.
+
+\section{Counting by the extreme letters}
+A family is shifted if decreasing a letter to any unused
+smaller one preserves membership. Shift the whole family,
+ordering the $k$ inner letters first. These operations
+preserve the complete inner family and do not decrease
+edges \cite[Lemma 3.1]{Zeng}. Thus one can take a shifted
+optimizer. No word then has all letters exterior. Otherwise
+keeping its largest letter would force $\binom{k}{r-1}$
+words, exceeding $y$.
+
+Put $w_{ai}=k+i-a-1$, $N_{ai}=\binom{w_{ai}}j$, and call
+the $j$ other letters of a word in $(a,i)$ its middle set,
+on the interval of $w_{ai}$ letters. We ignore infeasible
+cells. Within a cell the middle family $X_{ai}$ is shifted.
+Let $s_{ai}=|X_{ai}|$. A shifted word $x_1<\cdots<x_r$
+contributes $\sum_{\ell=1}^r(x_\ell-\ell)$ edges to
+earlier words by decreasing moves. After subtracting the
+base contact allowance $k-r+1$ for each additional word,
+the contribution from cell $(a,i)$ is
+\begin{equation}\label{cell}
+ e(X_{ai})+\big((j+1)(a-1)+i-1\big)s_{ai}.
+\end{equation}
+This expression includes contacts across cells and the
+adjustment for words with several exterior letters.
+
+Set $c_*=j(k-1-j)$ and
+\[
+ b_j(w,s)=j(w-j)s-2M_j(w,s).
+\]
+Thus $b_j$ is the smallest edge boundary at that size
+and $b_j(w,s)=b_j(w,\binom wj-s)$. In doubled units, less
+$c_*$ per word, the cell contributes at most
+\begin{equation}\label{excess}
+ (j+2)(a+i-2)s_{ai}-b_j(w_{ai},s_{ai}).
+\end{equation}
+It gives equality for a full cell or an optimal middle
+family. Conversely, complete cells in a diagram together
+with an optimal shifted middle family at one addable cell
+are feasible. Decreasing a letter either preserves the
+extremes, moves to a preceding cell, or gives an inner word.
+
+\paragraph{Rounding the cells.}
+Let $\HH$ consist of cells at least half full. The
+occupancy fractions are nonincreasing in each index.
+Indeed when either endpoint of the middle interval moves
+down, a uniform $j$-set can be coupled to move down
+coordinatewise. On adjoining a new smallest element
+to a ground of size $w$, use it with probability $j/(w+1)$
+in place of a uniformly chosen member. On deleting the
+largest element, if present replace it by a uniform unused
+remaining letter. These couplings give the assertion by
+shiftedness. Thus $\HH$ is an ideal. Its dimensions and
+cardinality are $O(p)$ since the first $O(p)$ cells along
+either axis have capacity $(1+o(1))S$, and $y\sim pS$.
+In particular $\HH$ never reaches a cell with small
+middle interval.
+
+For any diagram of $O(p)$ cells define
+\[
+ T=\sum_{\HH}N_{ai},\quad
+ P_\HH=\sum_{\HH}(a-1),\qquad Q_\HH=\sum_{\HH}(i-1).
+\]
+These last two numbers count unordered pairs in the same
+column and row respectively. The binomial polynomial gives
+\begin{align}
+ T&=|\HH|S+(Q_\HH-P_\HH)B+O(p^3 k^{j-2}),\label{volume}\\
+ \sum_{\HH}(a+i-2)N_{ai}
+   &=(P_\HH+Q_\HH)S+o(p^2S).\label{full}
+\end{align}
+We used $N_{ai}=S+(i-a)B+O((1+|i-a|)^2 k^{j-2})$.
+The error in \eqref{volume} is $o(p^2B)$.
+
+\paragraph{Boundary estimates.}
+We record consequences of \cite[Theorem 1.1]{Zeng} in
+the form of \cite[Section 3]{Dense}. For $w\sim k$ and
+$0\le s\le\binom wj$ put $v=\min(s,\binom wj-s)$. Then
+\begin{align}
+ b_j(w,s)&=jkS H_j(v/S)+o(k S),\label{dense}\\
+ b_j(w,s)&\ge(1-o(1))k v\qquad (v=o(S)),\label{tiny}\\
+ b_j(w,s)&\ge c k v \qquad(c=c(j)>0)\label{rough}
+\end{align}
+eventually. The first is the fixed-density approximation,
+with endpoints included by the degree bound. The second
+follows from $2M_j(w,v)\le(j-1+o(1))kv$ at smaller
+scales. The third follows by subsequences. Moreover if
+$k^{j-1}=o(v)$ and $v=o(S)$ then
+$b_j(w,s)=(1+o(1))kv$ at the same smaller scale.
+
+We need control of cells with indices too large to use
+these comparisons directly. The following detail is useful
+because the number of such cells can far exceed $p$.
+
+\begin{lemma}\label{far}
+Put $L=\lceil\sqrt{kp}\rceil$. For the words with
+$a>L$ or $i>L$ let $v$ be their number and $Z$ their
+total contribution in doubled units less $c_*$ per word,
+as computed by \eqref{cell}. Then for some $c>0$,
+\begin{align}
+ Z&\le-c k v,\label{far1}\\
+ Z&\le-(1-o(1))kv\quad\text{if } v=o(S),\label{far2}\\
+ Z&\le-jkS H_j(v/S)+o(kS)\quad\text{if }v=O(S).\label{far3}
+\end{align}
+\end{lemma}
+\begin{proof}
+First take the words with $i>L$. There are none if $d\le L$.
+All their decreasing contacts with remaining words are
+bounded by contacts with the complete family on $k+L$
+letters. Thus in ordinary units before the normalization by
+$c_*$ their contribution is bounded by the exterior score
+on this enlarged ground plus $L$ per word. Every exterior
+label beyond $L$ has frequency $O(y/L)=o(S)$, since the
+exterior frequencies are nonincreasing and sum to at most
+$ry$.
+
+For clarity we recall the estimates of
+\cite[Section 3]{Dense} and \cite[Section 3]{Frequency}
+for this application. For an exterior family of size
+$u=o(k^{j+1})$ relative to $k+L$ letters and with all
+remaining exterior letters of frequency $o(S)$, its doubled
+exterior score is at most $(j-c)ku$. At $u=o(S)$ the
+bound is $(j-1+o(1))ku$, by using the smaller scales of
+the exterior estimate. At $u=O(S)$ it is at most
+$jk(u-SH_j(u/S))+o(kS)$. The last estimate is the
+rank $r=j+2$ exterior comparison with ground changes
+$o(k)$ at bounded scaled sizes. The uniform strict gap
+in the first estimate follows from the extraction into
+two-letter cores. A pure row has vanishing occupancy,
+mixed occupancy $v'$ is at most $2^{j/r}-1+o(1)<1$,
+and its saving per scaled unit is bounded below by
+\[
+ \frac{(j+2)v'-j((1+v')^{1+1/j}-1)}{v'} .
+\]
+This is bounded away from zero since it exceeds or equals
+$j H_j(v')/v'$ and tends to one at zero. The unassigned
+part saves one unit per word up to lower-order terms.
+The density hypothesis required in these estimates holds
+since $\liminf k/n\ge2^{-1/r}$. This proves all three
+bounds for the first part, after absorbing $O(L+1)$ per
+word.
+
+For the other part take $a>L$, $i\le L$. All words are
+on $k+O(L)$ letters. Every inner letter beyond $L$ has
+frequency $o(S)$ in $Y$ by shiftedness among the inner
+letters. A pair of exterior letters has only $o(S)$
+extensions in this part as well. Extensions involving
+another exterior letter number $O(Lk^{j-1})$. If there
+were $\Omega(S)$ extensions by $j$ inner letters, replacing
+one of the exterior pair by an arbitrary missing inner
+letter would force $\Omega(kS)$ distinct members of $Y$,
+since the multiplicity is bounded by $r$. This contradicts
+$y=o(kS)$. Thus every two-letter link has size $o(S)$.
+The active-direction bound in \cite[Section 3]{Dense}
+gives average degree at most $(j-1+o(1))k$ here. Indeed
+all but a vanishing fraction have at most $j-1$ directions
+of positive linear length, by applying the marking argument
+in each two-letter link. Decreasing moves into inner words
+are covered by the contact allowance, and other decreasing
+moves leaving this part must add a letter from $[L]$.
+Their contribution is $O_r(L)$ per word. This gives
+\eqref{far2} even without the size restriction for this
+part. Combine using subadditivity of $H_j$ and
+$jH_j(x)\le x$ for $x\ge0$.
+\end{proof}
+
+\section{Reduction to a diagram}
+\begin{lemma}\label{diagram}
+For a shifted exterior optimizer its rounded diagram has
+$|\HH|=p+O(1)$ and differs from the family in $O(p^2 B)$
+words. Along a subsequence put
+\[
+ P=\lim P_\HH/p^2,\quad Q=\lim Q_\HH/p^2 .
+\]
+Then
+\begin{equation}\label{upper}
+ W\le(j+2)(P+Q)-L_\lambda(\tau-Q+P)+o(1).
+\end{equation}
+Conversely any sequence of diagrams with exactly $p$
+cells, fitting the available labels and having these
+limits, yields families attaining the right side to $o(1)$.
+\end{lemma}
+
+\begin{proof}
+We first prove attainability. With $p$ cells,
+$y-T=(\tau-Q+P+o(1))p^2B$ by \eqref{volume}.
+Add or remove whole boundary cells one by one in an
+order preserving the ideal condition, followed if needed
+by part of a cell with an optimal shifted middle family.
+On deletion choose an optimal retained part. Only $O(1)$
+cells are needed, since $p^2 B=O(S)$ and capacities along
+these steps are $(1+o(1))S$. For additions one can
+always extend the first column. The linear term in
+\eqref{excess} changes by $O(p^3B)=o(p^2S)$ in total.
+
+If $\lambda>0$, the normalized mass change in units $S$
+is $j\lambda(\tau-Q+P)+o(1)$. Each whole cell changes
+that amount by $1+o(1)$ in absolute value. Thus the
+last boundary loss in \eqref{dense}, divided by $p^2S$,
+is $L_\lambda(\tau-Q+P)+o(1)$ by periodicity and symmetry.
+If $\lambda=0$ only one cell can be needed. For a nonzero
+limit of $(y-T)/(p^2B)$ its smaller part has size much
+greater than $k^{j-1}$ but $o(S)$, giving boundary loss
+$(1+o(1))k|y-T|$ by the sharp form of \eqref{tiny}. For
+a zero limit the trivial degree bound suffices. Since
+$kB/S\to j$ this proves the lower assertion including
+$\lambda=0$.
+
+For the converse let $E$ count missing words of the rounded
+diagram and words outside it in $Y$. By \eqref{rough},
+Lemma~\ref{far} and \eqref{excess},
+\begin{equation}\label{budget}
+ 2U-c_*y\le
+ (j+2)\sum_{\HH}(a+i-2)N_{ai}-c k E+O_r(LE)
+\end{equation}
+for some $c>0$. Indeed the near cells have indices at
+most $L$ and all cells in $\HH$ are near. The positive
+linear part of any near-cell change costs $O_r(L)$ per
+word. The first term is $O(p^2S)$ and a first column
+of $p$ cells gives a lower bound $-O(p^2S)$ by the
+construction. Hence $E=O(p^2 S/k)=O(p^2B)$. In particular
+$|T-y|\le E$ and \eqref{volume} give $|\HH|=p+O(1)$,
+with $|\HH|=p$ eventually if $\lambda=0$.
+
+If $\lambda=0$, all errors are $o(S)$ and cost at least
+$(1-o(1))kE$ by \eqref{tiny} and \eqref{far2}. Use
+$E\ge|y-T|$ to get \eqref{upper}. If $\lambda>0$, the
+total boundary losses in \eqref{budget} can be bounded
+below by
+\[
+ jkS H_j((y-T)/S)-o(kS).
+\]
+Here is a summation justification. Fix $\delta>0$.
+There are $O(1/\delta)$ near cells with smaller part
+above $\delta S$, so \eqref{dense} applies with summed
+error $o(kS)$. For the others use \eqref{tiny} with
+a relative error tending to zero as $\delta\downarrow0$
+after taking upper limits in $k$. Their total smaller
+mass is $O(S)$. Apply \eqref{far3} to the remaining
+words and combine by subadditivity with the sign of
+each mass, using symmetry for holes. Finally
+\[
+ \frac{y-T}{S}=p-|\HH|+j\lambda(\tau-Q+P)+o(1).
+\]
+The integer term disappears. Equation \eqref{full} now
+proves \eqref{upper}.
+\end{proof}
+
+\section{Optimizing the row and column lengths}
+\begin{proof}[Proof of Theorem~\ref{general}]
+Let $u_i$ and $v_a$ be the column and row lengths of
+$\HH$ divided by $p$, passed to limits for each index.
+Both lists are nonincreasing. They satisfy
+\[
+ \sum_i u_i+\sum_a v_a\le1,\qquad v_a\le\rho,\qquad
+ 2P=\sum_i u_i^2,\quad 2Q=\sum_a v_a^2.
+\]
+Indeed finitely many columns and rows have bounded overlap,
+negligible after dividing by $p$. For the pair counts
+the sum of squares beyond index $b$ is $O(1/b)$ uniformly,
+since both lists have bounded total mass before passage
+to limits. The identities follow by summing binomial
+coefficients of the lengths.
+
+Put $t=\sum_a v_a$. Then
+\[
+ P\le P(t),\qquad Q\le Q_\rho(t).
+\]
+The first bound concentrates the remaining mass in one
+column. The second follows by filling entries to their
+cap $\rho$ successively, since transferring mass from
+a smaller to a larger entry until one is empty or the
+other full increases the square sum. For an infinite
+list apply this to finite prefixes, then take limits.
+The expression in \eqref{upper} is strictly increasing
+in either $P$ or $Q$ separately because $L_\lambda$ has
+Lipschitz constant $j<j+2$. Thus these substitutions
+give an upper bound. When $\rho=0$, $Q=0$ and the best
+choice is $P=1/2$.
+
+For $\rho>0$ the two upper bounds are simultaneously
+attainable to $o(1)$. Allocate $\lfloor tp\rfloor$ cells
+to a bounded number of rows of length $d$ and a possible
+shorter row, starting from the upper left. Put the remaining
+cells below them in the first column. If $d>p$ a single
+row suffices for the first allocation. This gives exactly
+$p$ cells. The row and column square sums have the required
+limits, even at multiples of $\rho$, by continuity.
+Apply Lemma~\ref{diagram}. On each interval between
+multiples of $\rho$ the difference $Q_\rho(t)-P(t)$ is
+affine with positive slope and the sum strictly convex.
+Between the additional indicated breakpoints the negative
+loss is convex. A maximum therefore occurs at one of
+the listed points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{micro}]
+Set $\rho=1$ and $\lambda=0$ to obtain \eqref{formula}.
+By strict convexity on each side of $\tau$ only the two
+endpoints and $\tau$ itself when in range are candidates.
+For $|\tau|\le1/2$ the value at $\tau$ less the better
+endpoint value is
+\[
+ (1/2-|\tau|)\big(j-(j+2)(1/2+|\tau|)\big).
+\]
+This gives precisely \eqref{interval}.
+
+In the first restricted type an optimizer can be shifted
+within its link to be shifted overall, using the first
+exterior letter. Its diagram is confined to the first
+column. In the second type put the common inner letter
+first. Shifts preserve the property that all added words
+contain that letter. All occupied cells then lie in the
+first row. In each case the corresponding single-axis
+diagram of $p$ cells can be adjusted as in
+Lemma~\ref{diagram}, subject in the second case to the
+availability of enough exterior labels. In particular
+the lower bound $-O(p^2S)$ used to round the diagram
+holds in both cases whenever $d\ge p+1$. The argument
+then gives the corresponding endpoint value. If $d=p$,
+the second type may be infeasible. Increasing $d$ to
+$p+1$ for an upper bound on this type changes neither
+the adjustment nor the selected ground $A$.
+These comparisons prove the strict statements. At
+$\tau=0$ the second type fits even when $d=p$, since
+the full first row has volume $pS+(1/2+o(1))p^2B$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{shapes}]
+Under the strict inequality the limiting $t$ is unique,
+and both square sum bounds in Section 5 are equalities
+because of strict increase. Thus both limiting lists have
+one nonzero entry. All but $o(p)$ cells belong to the
+first row or first column. Lemma~\ref{diagram} gives the
+claim in words since $p^2B=o(y)$.
+
+For the signed order take a first row of length
+$a=(1/2+\tau+o(1))p$ and a first column of length
+$b=p+1-a$. Use exterior letters $k+1,\ldots,k+a$.
+First prefer zero on the unused
+letters. On the remaining ground prefer one on the first
+inner letter, filling its star. Then prefer zero on all
+used exterior letters except the first, followed by zero
+on that first exterior letter. In the remaining branch
+prefer one successively at inner letters $2,\ldots,b$.
+This realizes the complete inner family and the indicated
+diagram. The size differs from $N+y$ by $o(p^2B)$ by
+\eqref{volume} since $Q-P=\tau$ in the limit. Taking
+the desired number of words in the same order changes
+the score by $o(kp^2B)=o(p^2S)$ by the degree bound.
+This proves the assertion.
+\end{proof}
+
+\section{Integer comparisons and scope}
+The script \href{https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.0.0/checks/hooks.py}{\texttt{hooks.py}} checks \eqref{cell} in $960$
+small examples by counting actual lines, with full diagrams
+and partial cells. It also compares a balanced diagram of
+$p$ cells ($p$ odd, both arms of length $(p+1)/2$) with
+two specified classes of competitors. At the exact size
+of this diagram take successive full cells along just
+one axis and an arbitrary subset of the next cell. The
+first row uses increasing exterior labels and the first
+column increasing inner labels. Take $d=p+1$.
+
+For a partial cell of size $x$ on a middle ground $w$
+with $V=\binom wj$, we use
+\[
+ b_j(w,x)\ge wx(1-x/V).
+\]
+Indeed the Johnson adjacency operator on indicators of
+containing an $i$-set acts modulo lower-degree indicators
+as $j(w-j)-i(w-i+1)$ by counting exchanges of one letter.
+These nested spans exhaust the functions at $i=j$, so
+the nonconstant eigenvalues are at most $j(w-j)-w$ here.
+Projecting the family indicator off the constants gives
+the bound. An arbitrary partial cell can be replaced by
+a shifted optimum: contacts with preceding full cells and
+the inner family are constant in total per word, since
+each decreasing exchange changing the extremes reaches
+a preceding cell or the inner family. All other exchanges
+leaving the cell increase an extreme and reach an empty
+cell. Thus \eqref{excess} supplies a rational upper bound.
+
+For $p\in\{9,17,33,65,129\}$, $k=p^3$ and ranks five
+through eight the balanced diagram beats both bounds in
+all $20$ tests. For example in rank five at $k=729$,
+$p=9$, with $576381594$ additional words, it wins by
+at least $239011403$ ordinary edges. In rank four the
+bound does not certify a win at any of the five tested
+values. These finite comparisons concern the specified
+fillings. They do not prove global optimality of the
+mixed diagram or exclude arbitrary single-axis families
+in those finite dimensions.
+
+Lean 4.34.1 checks $16$ declarations in \href{https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.0.0/lean/Hooks.lean}{\texttt{Hooks.lean}}
+covering cell identities, packing, the limiting optimization
+and selected margins. The extraction, limiting arguments
+and full theorems remain written proofs.
+
+No priority claim is made.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-mixed-shapes/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.0.0/Mixed-Extremal-Shapes-Near-Complete-Johnson-Families.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+declarations. The main theorems rely on the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{9}
+\bibitem{Dense} R. Gounder and S. Schmidt, \emph{Exact recursion
+at positive density in the Kleitman--West problem}, companion
+preprint, 30 December 2026.
+\bibitem{Rows} R. Gounder and S. Schmidt, \emph{Repeated failures
+of signed orders at positive density}, companion preprint,
+30 December 2026.
+\bibitem{Frequency} R. Gounder and S. Schmidt, \emph{The frequency
+of signed-order failures at every fixed rank}, companion
+preprint, 30 December 2026.
+\bibitem{Zeng} J. Zeng, \emph{Uniform asymptotics for the Kleitman--West
+problem}, \href{https://arxiv.org/abs/2611.05162}{arXiv:2611.05162}.
+\end{thebibliography}
+\end{document}
