@@ -1,21 +1,25 @@
 # Mixed extremal shapes near complete Johnson families
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)  
-Research preprint · 30 December 2026 · [v1.0.0](https://github.com/Kohze/kleitman-west-mixed-shapes/releases/tag/v1.0.0) · [Correspondence](mailto:robin@vaionex.com)
+Research preprint · 30 December 2026 · [v1.1.0](https://github.com/Kohze/kleitman-west-mixed-shapes/releases/tag/v1.1.0) · [Correspondence](mailto:robin@vaionex.com)
 
-[PDF](https://github.com/Kohze/kleitman-west-mixed-shapes/releases/download/v1.0.0/Mixed-Extremal-Shapes-Near-Complete-Johnson-Families.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.0.0/Mixed-Extremal-Shapes-Near-Complete-Johnson-Families.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.0.0/Mixed-Extremal-Shapes-Near-Complete-Johnson-Families.bib) · [Download all files](https://github.com/Kohze/kleitman-west-mixed-shapes/releases/download/v1.0.0/Mixed-Extremal-Shapes-Near-Complete-Johnson-Families-source.zip)
+[PDF](https://github.com/Kohze/kleitman-west-mixed-shapes/releases/download/v1.1.0/Mixed-Extremal-Shapes-Near-Complete-Johnson-Families.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.1.0/Mixed-Extremal-Shapes-Near-Complete-Johnson-Families.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.1.0/Mixed-Extremal-Shapes-Near-Complete-Johnson-Families.bib) · [Download all files](https://github.com/Kohze/kleitman-west-mixed-shapes/releases/download/v1.1.0/Mixed-Extremal-Shapes-Near-Complete-Johnson-Families-source.zip)
 
 Above a binomial size in fixed rank at least five, we identify intervals where a mixed diagram beats both the best pure exterior link and all extensions through one inner element. We compute the asymptotic second-order value through the square root scale in the number of cells, including limited availability of exterior letters.
 
 The argument uses fixed-rank asymptotics and the companion papers on exact nesting and exterior estimates. The finite comparison concerns two specified classes of diagram fillings. It does not certify the unrestricted finite optimum.
 
+## Changes in v1.1.0
+
+Establishes feasibility of the predecessor rectangle before using the diagram ideal property and specifies the shifting convention. [Previous edition](https://github.com/Kohze/kleitman-west-mixed-shapes/releases/tag/v1.0.0).
+
 ## Formal checks
 
 The checks cover cell identities, packing, the limiting optimization and selected margins. The asymptotic arguments and full statements remain written proofs.
 
-[Hooks.lean](https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.0.0/lean/Hooks.lean) (16)
+[Hooks.lean](https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.1.0/lean/Hooks.lean) (16)
 
-The [Lean log](https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.0.0/evidence/lean.txt) records 16 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
+The [Lean log](https://github.com/Kohze/kleitman-west-mixed-shapes/blob/v1.1.0/evidence/lean.txt) records 16 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
 
 ## Reproduce the checks
 
